@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>💕 فطومي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --dp:#c0396b;--mid:#e8789a;--lt:#f9c0d4;
+  --pl:#fdeef4;--gl:#ff85a2;--wh:#fff;
+  --td:#5a1e35;--ts:#9e4d68;--sh:rgba(192,57,107,.22);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;height:100%;overflow:hidden;touch-action:none;}
+ 
+/* ===== باك غراوند ===== */
+body{font-family:'Tajawal',sans-serif;background:#fce4ec;position:relative;}
+.bg{position:fixed;inset:0;z-index:0;
+  background:linear-gradient(145deg,#fce4ec 0%,#f8bbd0 45%,#fce4ec 100%);}
+.bg::before{content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 30% 20%,rgba(255,182,193,.45) 0%,transparent 60%),
+    radial-gradient(ellipse at 80% 80%,rgba(244,143,177,.35) 0%,transparent 55%);
+  animation:bgS 8s ease-in-out infinite alternate;}
+@keyframes bgS{from{opacity:.6}to{opacity:1}}
+ 
+#bgH{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+.fh{position:absolute;bottom:-50px;animation:fUp linear infinite;opacity:0;}
+@keyframes fUp{
+  0%{transform:translateY(0) scale(1) rotate(0deg);opacity:0}
+  8%{opacity:.45}92%{opacity:.12}
+  100%{transform:translateY(-110vh) scale(1.3) rotate(25deg);opacity:0}}
+ 
+.sd{position:fixed;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,#fff 0%,var(--lt) 60%,transparent 100%);
+  animation:tw ease-in-out infinite;}
+@keyframes tw{0%,100%{opacity:.1;transform:scale(1)}50%{opacity:.55;transform:scale(1.5)}}
+ 
+/* ===== الصفحات ===== */
+.pages{position:fixed;inset:0;z-index:10;display:flex;
+  transition:transform .7s cubic-bezier(.77,0,.175,1);will-change:transform;}
+.page{min-width:100vw;width:100vw;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  padding:1.2rem;flex-direction:column;gap:0;}
+ 
+/* ===== الكارد ===== */
+.card{
+  background:rgba(255,255,255,.84);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-radius:2.4rem;padding:2.4rem 2rem 2rem;
+  width:100%;max-width:420px;
+  box-shadow:0 10px 50px var(--sh),0 0 0 1.5px rgba(232,120,154,.4),0 2px 0 rgba(255,255,255,.9) inset;
+  text-align:center;position:relative;overflow:hidden;
+  animation:cIn .9s cubic-bezier(.34,1.56,.64,1) both;}
+.card::before{content:'';position:absolute;inset:0;border-radius:inherit;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,182,193,.3) 0%,transparent 65%);
+  pointer-events:none;}
+@keyframes cIn{from{opacity:0;transform:scale(.75) translateY(35px)}to{opacity:1;transform:scale(1) translateY(0)}}
+ 
+.ico{font-size:5rem;display:block;margin-bottom:.5rem;
+  animation:hP 1.5s ease-in-out infinite;
+  filter:drop-shadow(0 4px 16px rgba(192,57,107,.4));line-height:1.1;}
+@keyframes hP{0%,100%{transform:scale(1)}30%{transform:scale(1.13)}65%{transform:scale(1.06)}}
+ 
+.name-badge{display:inline-block;
+  background:linear-gradient(135deg,var(--dp),var(--gl));
+  color:#fff;border-radius:50px;padding:.28rem 1.1rem;
+  font-size:.95rem;font-weight:700;margin-bottom:.7rem;
+  letter-spacing:.04em;box-shadow:0 3px 12px var(--sh);}
+ 
+.question{font-family:'Dancing Script',cursive;
+  font-size:clamp(1.7rem,6vw,2.2rem);
+  color:var(--td);line-height:1.4;margin-bottom:1.8rem;}
+ 
+/* ===== منطقة الأزرار ===== */
+.btns-wrap{display:flex;flex-direction:column;align-items:center;gap:.85rem;position:relative;}
+ 
+/* ===== زر نعم ===== */
+.btn-yes{
+  background:linear-gradient(135deg,var(--dp),var(--gl));
+  color:#fff;border:none;border-radius:50px;
+  padding:.85rem 0;width:200px;
+  font-family:'Tajawal',sans-serif;font-size:1.15rem;font-weight:700;
+  cursor:pointer;box-shadow:0 5px 22px var(--sh);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1), width .4s ease;
+  position:relative;overflow:hidden;touch-action:manipulation;}
+.btn-yes::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(255,255,255,.22),transparent);
+  border-radius:inherit;pointer-events:none;}
+.btn-yes:active{transform:scale(.95);}
+ 
+/* ===== زر لا — position:fixed يعيش خارج الكارد ===== */
+.btn-no{
+  background:rgba(255,255,255,.82);
+  color:var(--ts);
+  border:2px solid var(--lt);
+  border-radius:50px;
+  padding:.75rem 1.7rem;
+  font-family:'Tajawal',sans-serif;font-size:1.05rem;font-weight:500;
+  cursor:pointer;
+  position:fixed;z-index:9999;
+  /* الانتقال السريع الحيوي */
+  transition:left .25s cubic-bezier(.34,2,.64,1), top .25s cubic-bezier(.34,2,.64,1);
+  white-space:nowrap;
+  user-select:none;
+  touch-action:none;
+  -webkit-user-select:none;
+  box-shadow:0 3px 14px var(--sh);}
+ 
+/* ===== أزرار المتابعة ===== */
+.btn-next{
+  background:linear-gradient(135deg,var(--dp),var(--gl));
+  color:#fff;border:none;border-radius:50px;
+  padding:.8rem 2.4rem;
+  font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:700;
+  cursor:pointer;box-shadow:0 5px 22px var(--sh);
+  margin-top:1.4rem;
+  transition:transform .2s;
+  position:relative;overflow:hidden;touch-action:manipulation;}
+.btn-next::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(255,255,255,.22),transparent);
+  border-radius:inherit;pointer-events:none;}
+.btn-next:active{transform:scale(.95);}
+ 
+/* ===== نصوص الصفحة 2 ===== */
+.msg-title{font-family:'Dancing Script',cursive;
+  font-size:clamp(1.6rem,6vw,2rem);color:var(--dp);margin-bottom:.9rem;}
+.msg-body{font-size:clamp(1rem,4vw,1.15rem);color:var(--td);
+  line-height:2.1;font-weight:400;min-height:90px;white-space:pre-line;}
+ 
+/* ===== الصفحة 3 ===== */
+.wish-title{font-family:'Dancing Script',cursive;
+  font-size:clamp(1.6rem,6vw,2.1rem);color:var(--dp);margin-bottom:.9rem;}
+.wish-list{list-style:none;text-align:right;}
+.wish-list li{font-size:clamp(.95rem,3.8vw,1.1rem);color:var(--td);
+  line-height:1.9;font-weight:400;padding:.22rem 0;
+  opacity:0;transform:translateX(18px);
+  transition:opacity .5s ease,transform .5s ease;}
+.wish-list li.show{opacity:1;transform:translateX(0);}
+.wish-list li::before{content:'🌸 ';font-size:.85em;}
+ 
+.final-ico{font-size:2.8rem;display:block;margin-bottom:.6rem;
+  animation:hP 1.4s ease-in-out infinite;
+  filter:drop-shadow(0 4px 16px rgba(192,57,107,.4));}
+ 
+/* ===== الدوتس ===== */
+.dots{display:flex;gap:.55rem;justify-content:center;margin-top:1rem;}
+.dot{width:8px;height:8px;border-radius:50%;
+  background:rgba(192,57,107,.22);transition:background .4s,transform .3s;}
+.dot.on{background:var(--dp);transform:scale(1.4);}
+ 
+/* ===== انفجار قلوب ===== */
+.bh{position:fixed;pointer-events:none;z-index:9999;animation:bA ease-out forwards;}
+@keyframes bA{
+  0%{transform:translate(0,0) scale(.3) rotate(0deg);opacity:1}
+  100%{transform:translate(var(--dx),var(--dy)) scale(1.4) rotate(var(--r));opacity:0}}
+ 
+@media(max-width:380px){
+  .card{padding:1.8rem 1.3rem 1.6rem;}
+  .ico{font-size:4rem;}
+  .question{font-size:1.6rem;}
+}
+</style>
+</head>
+<body>
+ 
+<div class="bg"></div>
+<div id="bgH"></div>
+ 
+<div class="pages" id="pages">
+ 
+  <!-- ===== صفحة 1 ===== -->
+  <div class="page">
+    <div class="card">
+      <span class="ico">🌸</span>
+      <span class="name-badge"> فطومي👑</span>
+      <p class="question">تحبيني؟ 💕</p>
+      <div class="btns-wrap">
+        <button class="btn-yes" id="btnYes">نعم 💗</button>
+        <!-- حاوية وهمية تحجز مكان زر لا في الكارد -->
+        <div id="noAnchor" style="height:46px;width:10px;pointer-events:none;"></div>
+      </div>
+    </div>
+    <div class="dots">
+      <div class="dot on"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+  </div>
+ 
+  <!-- ===== صفحة 2 ===== -->
+  <div class="page">
+    <div class="card">
+      <span class="ico">💖</span>
+      <p class="msg-title" id="msgTitle"></p>
+      <p class="msg-body"  id="msgBody"></p>
+      <button class="btn-next" id="btnNext2">التالي ✨</button>
+    </div>
+    <div class="dots">
+      <div class="dot"></div><div class="dot on"></div><div class="dot"></div>
+    </div>
+  </div>
+ 
+  <!-- ===== صفحة 3 ===== -->
+  <div class="page">
+    <div class="card">
+      <span class="final-ico">💫</span>
+      <p class="wish-title">أمنياتي لنا 🌷</p>
+      <ul class="wish-list" id="wishList">
+        <li>اول شي نخلص من السادسسسس</li>
+        <li>اشوفج سعيدة بكل يوم بحياتج</li>
+        <li>واكرص خدوجج الحلوه</li>
+        <li>واشوف هل حلوه تحقق امانيه وتصير احلى ممرضه </li>
+        <li>أنتِ اميرتي فطوم.. للأبد 💕</li>
+      </ul>
+    </div>
+    <div class="dots">
+      <div class="dot"></div><div class="dot"></div><div class="dot on"></div>
+    </div>
+  </div>
+ 
+</div>
+ 
+<audio id="bgM" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg"/>
+</audio>
+ 
+<script>
+/* ============================================================
+   قلوب الباك غراوند + نقاط توهج
+============================================================ */
+const HH=['💕','🌸','💗','💓','✨','🌷','💞','💖','🩷'];
+const bgH=document.getElementById('bgH');
+function mkH(){
+  document.getElementById('bgM').play().catch(()=>{});
+  const e=document.createElement('span');e.className='fh';
+  e.textContent=HH[Math.random()*HH.length|0];
+  e.style.cssText=`left:${Math.random()*100}vw;font-size:${.8+Math.random()*1.3}rem;
+    animation-duration:${7+Math.random()*10}s;animation-delay:${Math.random()*5}s`;
+  bgH.appendChild(e);e.addEventListener('animationend',()=>e.remove());
+}
+for(let i=0;i<14;i++)mkH();
+setInterval(mkH,900);
+ 
+for(let i=0;i<20;i++){
+  const d=document.createElement('div');d.className='sd';
+  const s=4+Math.random()*8;
+  d.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}vw;top:${Math.random()*100}vh;
+    animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*3}s`;
+  document.body.appendChild(d);
+}
+ 
+/* ============================================================
+   انفجار قلوب
+============================================================ */
+function burst(cx,cy,n){
+  for(let i=0;i<n;i++){
+    const e=document.createElement('span');e.className='bh';
+    e.textContent=HH[Math.random()*HH.length|0];
+    const a=Math.random()*Math.PI*2, r=80+Math.random()*210;
+    e.style.cssText=`left:${cx}px;top:${cy}px;font-size:${1+Math.random()*1.3}rem;
+      --dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px;--r:${Math.random()*360}deg;
+      animation-duration:${.7+Math.random()*.8}s`;
+    document.body.appendChild(e);
+    e.addEventListener('animationend',()=>e.remove());
+  }
+}
+ 
+/* ============================================================
+   الصفحات
+============================================================ */
+const pagesEl=document.getElementById('pages');
+let cur=0;
+ 
+function goTo(n){
+  cur=n;
+  pagesEl.style.transform=`translateX(${n*100}vw)`;
+  if(n===1) startP2();
+  if(n===2) startP3();
+}
+ 
+/* ============================================================
+   زر "لا" — الهروب الضامن على الجوال
+   
+   المبدأ:
+   - touchstart → نمنعه بـ preventDefault (يمنع click التالي)
+     ونحرك الزر فوراً بسرعة كبيرة
+   - mouseenter/mousemove → للديسكتوب
+   - لا يوجد أي حدث click حقيقي يصل للزر أبداً
+============================================================ */
+const btnNo=document.createElement('button');
+btnNo.className='btn-no';
+btnNo.textContent='لا 🙈';
+document.body.appendChild(btnNo);
+ 
+let escCnt=0;
+const btnYes=document.getElementById('btnYes');
+const noAnchor=document.getElementById('noAnchor');
+ 
+// ضع الزر فوق الحاوية الوهمية في البداية (بدون انتقال)
+function snapToAnchor(){
+  const r=noAnchor.getBoundingClientRect();
+  // نضعه في منتصف الحاوية الوهمية
+  const cx=r.left+r.width/2;
+  const cy=r.top +r.height/2;
+  btnNo.style.transition='none';
+  btnNo.style.left=(cx - btnNo.offsetWidth/2)+'px';
+  btnNo.style.top =(cy - btnNo.offsetHeight/2)+'px';
+}
+ 
+window.addEventListener('load',()=>setTimeout(snapToAnchor,200));
+window.addEventListener('resize',()=>{ if(cur===0) snapToAnchor(); });
+ 
+const funnyTxt=[
+  'لا 😅','لا 🏃‍♀️','لا 😂','لا! 😱',
+  'ابتعد 😤','مو انا 🙈','لا أبدًا 🤣',
+  'انتظر 🫣','عمّال! 😆','مستحيل 😜'
+];
+ 
+function runAway(fromX, fromY){
+  if(cur!==0) return;
+  escCnt++;
+ 
+  const mg=20;
+  const W=window.innerWidth, H=window.innerHeight;
+  const bw=btnNo.offsetWidth, bh=btnNo.offsetHeight;
+  const maxX=W-bw-mg, maxY=H-bh-mg;
+ 
+  const bx=parseFloat(btnNo.style.left)||W/2;
+  const by=parseFloat(btnNo.style.top) ||H/2;
+ 
+  // اتجاه الهروب عكس نقطة اللمس
+  const dx=fromX-bx-bw/2;
+  const dy=fromY-by-bh/2;
+  const dist=Math.sqrt(dx*dx+dy*dy)||1;
+ 
+  // مسافة الهروب كبيرة (200–350px)
+  const speed=200+Math.random()*150;
+  let nx=bx-(dx/dist)*speed+(Math.random()-.5)*60;
+  let ny=by-(dy/dist)*speed+(Math.random()-.5)*60;
+ 
+  nx=Math.min(Math.max(mg,nx),maxX);
+  ny=Math.min(Math.max(mg,ny),maxY);
+ 
+  // تفعيل الانيميشن السريع
+  btnNo.style.transition='left .25s cubic-bezier(.34,2,.64,1), top .25s cubic-bezier(.34,2,.64,1)';
+  btnNo.style.left=nx+'px';
+  btnNo.style.top =ny+'px';
+ 
+  // نص مضحك
+  btnNo.textContent=funnyTxt[escCnt%funnyTxt.length];
+ 
+  // تكبير زر نعم
+  const sc=Math.min(1+escCnt*.09,2.1);
+  btnYes.style.transition='transform .3s ease';
+  btnYes.style.transform=`scale(${sc})`;
+}
+ 
+/* --- أحداث الهروب --- */
+ 
+// ديسكتوب
+btnNo.addEventListener('mouseenter', e=>runAway(e.clientX,e.clientY));
+btnNo.addEventListener('mousemove',  e=>runAway(e.clientX,e.clientY));
+ 
+// جوال — touchstart مع preventDefault هو المفتاح الأساسي
+btnNo.addEventListener('touchstart', function(e){
+  e.preventDefault();   // يمنع click + scroll
+  e.stopPropagation();
+  const t=e.touches[0];
+  runAway(t.clientX, t.clientY);
+}, {passive:false});    // passive:false ضروري
+ 
+// نمنع أي حدث آخر يصل للزر
+btnNo.addEventListener('touchend',  e=>{e.preventDefault();},{passive:false});
+btnNo.addEventListener('touchmove', e=>{e.preventDefault();},{passive:false});
+btnNo.addEventListener('click',     e=>{e.preventDefault();e.stopPropagation();});
+ 
+/* ============================================================
+   زر "نعم"
+============================================================ */
+function doYes(cx,cy){
+  burst(cx,cy,30);
+  btnNo.style.display='none';
+  setTimeout(()=>goTo(1),350);
+}
+btnYes.addEventListener('click',e=>doYes(e.clientX,e.clientY));
+btnYes.addEventListener('touchend',e=>{
+  e.preventDefault();
+  const t=e.changedTouches[0];
+  doYes(t.clientX,t.clientY);
+},{passive:false});
+ 
+/* ============================================================
+   صفحة 2 — كتابة تدريجية
+============================================================ */
+const TITLE='فطوم 💕';
+const MSG=
+  'أنتِ الفكرة الحلو الي تسكن كلبي،\n'+
+  'ووجودج يخلي كل يوم يخلي حياتي احلى\n\n'+
+  'ماأحتاج كلمات هواي حتى اكول:\n'+
+  'أنتِ بيتي الي ألجئ إليه دائماً.\n\n'+
+  'أحبج .. بكل ما في القلبي. 💗';
+ 
+function typeText(el,text,speed,cb){
+  el.textContent='';let i=0;
+  const iv=setInterval(()=>{
+    if(i>=text.length){clearInterval(iv);if(cb)cb();return;}
+    el.textContent+=text[i++];
+  },speed);
+}
+ 
+function startP2(){
+  const tEl=document.getElementById('msgTitle');
+  const bEl=document.getElementById('msgBody');
+  tEl.textContent='';bEl.textContent='';
+  burst(window.innerWidth/2,window.innerHeight*.33,20);
+  setTimeout(()=>typeText(tEl,TITLE,55,
+    ()=>setTimeout(()=>typeText(bEl,MSG,38),150)),300);
+}
+ 
+function doNext2(cx,cy){
+  burst(cx,cy,14);
+  setTimeout(()=>goTo(2),200);
+}
+const n2=document.getElementById('btnNext2');
+n2.addEventListener('click',e=>doNext2(e.clientX,e.clientY));
+n2.addEventListener('touchend',e=>{
+  e.preventDefault();const t=e.changedTouches[0];
+  doNext2(t.clientX,t.clientY);
+},{passive:false});
+ 
+/* ============================================================
+   صفحة 3 — أمنيات تظهر بالتسلسل
+============================================================ */
+function startP3(){
+  burst(window.innerWidth/2,window.innerHeight*.3,22);
+  const items=document.querySelectorAll('#wishList li');
+  items.forEach(li=>li.classList.remove('show'));
+  items.forEach((li,i)=>setTimeout(()=>li.classList.add('show'),400+i*380));
+}
+ 
+function doRestart(){
+  escCnt=0;
+  btnYes.style.transform='scale(1)';
+  btnNo.textContent='لا 🙈';
+  btnNo.style.display='';
+  document.getElementById('bgM').pause();
+  document.getElementById('bgM').currentTime=0;
+  document.getElementById('msgTitle').textContent='';
+  document.getElementById('msgBody').textContent='';
+  goTo(0);
+  setTimeout(snapToAnchor,400);
+}
+const rb=document.getElementById('btnRestart');
+rb.addEventListener('click',doRestart);
+rb.addEventListener('touchend',e=>{e.preventDefault();doRestart();},{passive:false});
+</script>
+</body>
+</html>
+ 
